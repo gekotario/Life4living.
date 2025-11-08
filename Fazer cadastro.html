@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro LIFE4LIVING</title>
+  <link rel="stylesheet" href="cadastro.css">
+</head>
+<body>
+  <section class="newsletter">
+    <h2>Cadastre-se e receba dicas exclusivas 💪</h2>
+    <p>Use seu e-mail ou número de celular para receber novidades da LIFE4LIVING</p>
+
+    <form id="formCadastro" onsubmit="enviarCadastro(event)">
+      <input type="text" id="contato" placeholder="Digite seu e-mail ou número" required>
+      <br><br>
+      <input type="password" id="senha" placeholder="Crie sua senha" required minlength="6">
+      <br><br>
+      <button type="submit">Cadastrar</button>
+    </form>
+
+    <p id="mensagem"></p>
+  </section>
+
+  <script>
+    function enviarCadastro(event) {
+      event.preventDefault();
+      const contato = document.getElementById('contato').value.trim();
+      const senha = document.getElementById('senha').value.trim();
+      const msg = document.getElementById('mensagem');
+
+      const isEmail = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(contato);
+      const isTelefone = contato.replace(/\\D/g, '').length >= 10;
+
+      if (!isEmail && !isTelefone) {
+        msg.textContent = '❌ Digite um e-mail ou número de telefone válido.';
+        msg.style.color = '#ff5555';
+      } else if (senha.length < 6) {
+        msg.textContent = '⚠️ A senha deve ter pelo menos 6 caracteres.';
+        msg.style.color = '#ffaa00';
+      } else {
+        const tipo = isEmail ? 'E-mail' : 'Número';
+        msg.textContent = `✅ ${tipo} cadastrado com sucesso!`;
+        msg.style.color = '#00ff88';
+      }
+
+      msg.style.opacity = '1';
+      msg.style.transform = 'scale(1)';
+      setTimeout(() => {
+        msg.style.opacity = '0';
+        msg.style.transform = 'scale(0.95)';
+      }, 4000);
+
+      document.getElementById('contato').value = '';
+      document.getElementById('senha').value = '';
+    }
+  </script>
+</body>
+</html>

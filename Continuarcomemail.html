@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="email.css">
+</head>
+<body>
+    <section class="newsletter">
+        <h2>Entre e receba dicas exclusivas 💪</h2>
+        <p>Fique por dentro de treinos, dietas e novidades da LIFE4LIVING</p>
+      
+        <form id="formEmail" onsubmit="enviarEmail(event)">
+          <input type="email" id="email" placeholder="Digite seu e-mail" required>
+        </form>
+        <br>
+        <form id="forPass" onsubmit="enviarSenha(event)">
+            <input type="password" id="senha" placeholder="Digite sua senha" required>
+           </form> 
+           <br>
+           <button type="submit">Entrar</button>
+        <p id="mensagem"></p>
+      </section>
+</body>
+</html>

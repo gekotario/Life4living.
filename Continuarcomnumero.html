@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro por Número</title>
+  <link rel="stylesheet" href="numero.css">
+</head>
+<body>
+  <section class="newsletter">
+    <h2>Entre com seu número 📱</h2>
+    <p>Receba notificações, lembretes de treino e dicas exclusivas da LIFE4LIVING</p>
+
+    <form id="formNumero" onsubmit="enviarNumero(event)">
+      <input type="tel" id="numero" placeholder="Digite seu número (ex: 11 99999-9999)" required pattern="[0-9]{2} [0-9]{5}-[0-9]{4}">
+      <br><br>
+      <input type="password" id="senha" placeholder="Digite sua senha" required>
+      <br><br>
+      <button type="submit">Entrar</button>
+    </form>
+
+    <p id="mensagem"></p>
+  </section>
+
+  <script>
+    function enviarNumero(event) {
+      event.preventDefault();
+      const numeroInput = document.getElementById('numero');
+      const mensagem = document.getElementById('mensagem');
+      const valor = numeroInput.value.trim();
+
+      // Validação simples: verifica se tem ao menos 10 dígitos
+      if (valor.replace(/\D/g, '').length >= 10) {
+        mensagem.textContent = '✅ Número cadastrado com sucesso!';
+        mensagem.style.color = '#00ff88';
+      } else {
+        mensagem.textContent = '❌ Digite um número válido.';
+        mensagem.style.color = '#ff5555';
+      }
+
+      mensagem.style.opacity = '1';
+      setTimeout(() => (mensagem.style.opacity = '0'), 4000);
+      numeroInput.value = '';
+    }
+  </script>
+</body>
+</html>

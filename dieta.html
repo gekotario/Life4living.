@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="dieta.css">
+</head>
+<body>
+    <h2>Dieta e Nutrição</h2>
+
+<section >
+  <div class="scrolldicas">
+<ul id="dietas" style="list-style: square;">
+  <h3>💪 Ganho de Massa</h3>
+
+    <li> ingestão de proteínas e carboidratos complexos</li>
+    <li>Exemplo de cardápio diário</li>
+    <li>Dica: “Prefira arroz integral, batata-doce e carnes magras.”</li>
+  </ul>
+<ul id="dietas" style="list-style: square;">
+  <h3>🔥 Emagrecimento</h3>
+
+    <li> Déficit calórico e alimentos com alta saciedade</li>
+    <li>Exemplo de cardápio leve e funcional</li>
+    <li>Dica: “Evite ultraprocessados e mantenha uma boa hidratação.”</li>
+  </ul>
+<ul id="dietas" style="list-style: square;">
+  <h3>⚖️ Manutenção / Vida saudável</h3>
+
+    <li> Equilíbrio e variedade alimenta</li>
+    <li>Opções flexíveis</li>
+    <li>Dica: “Inclua frutas e verduras em todas as refeições.”</li>
+  </ul>
+  </div>
+  </section>
+
+  <br><br><br><br>
+
+  <section class="refeicoes">
+    <h2>Exemplos de Refeições</h2>
+    <h3>Dieta para ganho muscular</h3>
+
+    <div class="scrolldietas">
+      <div class="card">🍳 Café da Manhã<br><small>Omelete + aveia + banana</small></div>
+      <div class="card">🥗 Almoço<br><small>Frango, arroz integral e salada</small></div>
+      <div class="card">🍎 Lanche<br><small>Iogurte + castanhas</small></div>
+      <div class="card">🍝 Jantar<br><small>Peixe + legumes cozidos</small></div>
+      <div class="card">🥤 Pós-Treino<br><small>Shake de proteína + fruta</small></div>
+    </div>
+    <h3>Dieta para Perda de Peso</h3>
+
+    <div class="scrolldietas">
+      <div class="card">🌅 Café da Manhã<br><small>Claras de ovo + pão integral + café sem açúcar</small></div>
+      <div class="card">🥦 Lanche da Manhã<br><small>1 maçã + 5 castanhas</small></div>
+      <div class="card">🍗 Almoço<br><small>Peito de frango grelhado + arroz integral + salada verde</small></div>
+      <div class="card">🍵 Lanche da Tarde<br><small>Iogurte natural + chia</small></div>
+      <div class="card">🥣 Jantar<br><small>Peixe + legumes cozidos no vapor</small></div>
+      <div class="card">🌙 Ceia<br><small>Shake de proteína ou claras de ovo</small></div>
+    </div>
+    <h3>Dieta para Manutenção</h3>
+
+  <div class="scrolldietas">
+    <div class="card">🌞 Café da Manhã<br><small>Pão integral + ovos mexidos + suco natural</small></div>
+    <div class="card">🍌 Lanche da Manhã<br><small>Banana + pasta de amendoim</small></div>
+    <div class="card">🍛 Almoço<br><small>Arroz integral + feijão + carne magra + legumes</small></div>
+    <div class="card">🥑 Lanche da Tarde<br><small>Iogurte + frutas vermelhas + aveia</small></div>
+    <div class="card">🍽️ Jantar<br><small>Frango grelhado + batata-doce + salada verde</small></div>
+    <div class="card">🌙 Ceia<br><small>Leite desnatado ou whey protein</small></div>
+  </div>
+  </section>
+
+    
+<div id="interface">
+    <label>Peso (kg): <input type="number" id="peso"></label>
+    <br><br><br>
+    <label>Altura (cm): <input type="number" id="altura"></label>
+    <br><br><br>
+    <label>Idade: <br><input type="number" id="idade"></label>
+    <br><br><br>
+<select id="objetivo">
+  <option value="perder">Perder peso</option>
+  <option value="manter">Manter peso</option>
+  <option value="ganhar">Ganhar massa</option>
+</select>
+<br><br>
+<button id="objetivo" onclick="calcularCalorias()">Calcular</button>
+<br><br>
+<div id="resultado"></div>
+</div>
+
+<br><br><br><br>
+
+<script>
+function calcularCalorias() {
+  const peso = +document.getElementById('peso').value;
+  const altura = +document.getElementById('altura').value;
+  const idade = +document.getElementById('idade').value;
+  const objetivo = document.getElementById('objetivo').value;
+
+  let tmb = 10*peso + 6.25*altura - 5*idade + 5; // fórmula de Harris-Benedict (homem)
+  if (objetivo === 'perder') tmb *= 0.85;
+  if (objetivo === 'ganhar') tmb *= 1.15;
+  
+  document.getElementById('resultado').innerText = `Meta diária: ${Math.round(tmb)} kcal`;
+  resultado.classList.remove('mostrar'); // reinicia a animação
+  void resultado.offsetWidth; // hack pra resetar o CSS animation
+  resultado.classList.add('mostrar');
+}
+</script>
+<br><br><br>
+
+</body>
+</html>

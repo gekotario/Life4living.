@@ -1,0 +1,143 @@
+#interface {
+    background-color: rgba(216, 204, 189, 0.75);
+    color: rgb(184, 65, 65);
+    border-radius: 10px;
+    text-align: center;
+    width: 250px;
+    margin: 20px auto;
+    padding: 20px;
+    position: relative;
+    top: 100px;
+    border-radius: 8px;
+}
+
+#dietas {
+    background-color: rgba(216, 204, 189, 0.75);
+    color: rgb(184, 65, 65);
+    border-radius: 10px;
+    text-align: center;
+    width: 350px;
+    margin: 20px auto;
+    padding: 20px;
+    position: relative;
+    top: 100px;
+    border-radius: 8px;
+    font-size: large;
+}
+
+#dietas h3 {
+    color: rgb(206, 13, 13);
+    font-size: 30px;
+
+}
+
+.scrolldicas {
+    display: flex;
+    gap: 20px;
+    padding: 20px 0;
+    user-select:none;
+}
+
+h3{
+    color: #fff;
+    text-shadow: 0 0 5px #ff0000;
+
+}
+
+.refeicoes {
+    text-align: center;
+    margin: 40px auto;
+    width: 90%;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+  }
+  
+  .scrolldietas {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 20px 0;
+    user-select:none;
+  }
+  
+  .scrolldietas::-webkit-scrollbar {
+    height: 10px;
+  }
+  .scrolldietas::-webkit-scrollbar-thumb {
+    background: rgb(184, 65, 65);
+    border-radius: 10px;
+  }
+  
+  .card {
+    flex: 0 0 250px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid #ff0000;
+    border-radius: 20px;
+    padding: 20px;
+    font-weight: bold;
+    text-shadow: 0 0 5px #ff0000;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #ff0000;
+  }
+
+#interface input{
+    border: 5px rgb(184, 65, 65) solid;
+    border-radius: 8px;
+}
+
+#objetivo {
+   border: 5px rgb(184, 65, 65) solid;
+   color: rgb(172, 115, 115);
+   border-radius: 8px;
+}
+
+h2 {
+    color: rgb(184, 65, 65);
+    text-align: center;
+    -webkit-text-stroke: 2px rgba(216, 204, 189, 0.55);
+    font-size: 60px;
+}
+
+body {
+    background-image: url(https://www.mydynamics.co.za/wp-content/uploads/2020/08/10-Guidelines-for-healthy-eating7-min-e1598264405367.png);
+    background-size: cover;      
+    background-position: center;  
+    background-repeat: no-repeat; 
+    background-attachment: fixed;
+  }
+  
+  #resultado {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ff0000;
+    text-shadow: 0 0 10px #ff0000;
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid rgb(184, 65, 65);
+    border-radius: 15px;
+    display: inline-block;
+    padding: 15px 30px;
+    opacity: 0;
+    transition: 1s ease-out;
+    perspective: 1000px;
+    transform: rotateX(90deg);
+  }  
+
+
+  
+  #resultado.mostrar {
+    opacity: 1;
+    transform: rotateX(0deg) scale(1.1);
+    animation: glow 1.5s ease-in-out infinite alternate;
+  }
+  
+  @keyframes glow {
+    from { text-shadow: 0 0 5px #ff0000, 0 0 10px #ff0000; }
+    to { text-shadow: 0 0 20px #ff0000, 0 0 30px #ff0000; }
+  }
